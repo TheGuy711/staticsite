@@ -1,6 +1,6 @@
 import unittest
 
-from markdown_blocks import markdown_to_blocks
+from markdown_blocks import BlockType, block_to_block_type, markdown_to_blocks
 
 
 class TestMarkdownToBlocks(unittest.TestCase):
@@ -47,6 +47,38 @@ This is another paragraph
 
     def test_empty(self):
         self.assertEqual(markdown_to_blocks("\n\n\n"), [])
+
+
+class TestBlockToBlockType(unittest.TestCase):
+    def test_headings(self):
+        self.assertEqual(block_to_block_type("# heading"), BlockType.HEADING)
+        self.assertEqual(block_to_block_type("###### heading"), BlockType.HEADING)
+        self.assertEqual(block_to_block_type("####### too many"), BlockType.PARAGRAPH)
+        self.assertEqual(block_to_block_type("#nospace"), BlockType.PARAGRAPH)
+
+    def test_code(self):
+        self.assertEqual(block_to_block_type("```\ncode\n```"), BlockType.CODE)
+        self.assertEqual(block_to_block_type("```\nnot closed"), BlockType.PARAGRAPH)
+
+    def test_quote(self):
+        self.assertEqual(block_to_block_type("> quote\n> more"), BlockType.QUOTE)
+        self.assertEqual(block_to_block_type(">no space ok"), BlockType.QUOTE)
+        self.assertEqual(block_to_block_type("> quote\nnot"), BlockType.PARAGRAPH)
+
+    def test_unordered_list(self):
+        self.assertEqual(block_to_block_type("- a\n- b"), BlockType.UNORDERED_LIST)
+        self.assertEqual(block_to_block_type("- a\nb"), BlockType.PARAGRAPH)
+        self.assertEqual(block_to_block_type("-a"), BlockType.PARAGRAPH)
+
+    def test_ordered_list(self):
+        self.assertEqual(
+            block_to_block_type("1. a\n2. b\n3. c"), BlockType.ORDERED_LIST
+        )
+        self.assertEqual(block_to_block_type("1. a\n3. b"), BlockType.PARAGRAPH)
+        self.assertEqual(block_to_block_type("2. a"), BlockType.PARAGRAPH)
+
+    def test_paragraph(self):
+        self.assertEqual(block_to_block_type("just text"), BlockType.PARAGRAPH)
 
 
 if __name__ == "__main__":
