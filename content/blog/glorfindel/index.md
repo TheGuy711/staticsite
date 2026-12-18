@@ -6,7 +6,7 @@
 
 > Placeholder post: paste the full article from the Boot.dev lesson here.
 
-Glorfindel fought a **Balrog**, came back from the Halls of Mandos, and still found time to help Frodo reach Rivendell. Legolas is _great_ with a bow, but that's a tough résumé to beat.
+Glorfindel fought a **Balrog**, came back from the Halls of Mandos, and still found time to help Frodo reach Rivendell. **Legolas** is _great_ with a bow, but that's a tough résumé to beat.
 
 ## Highlights
 

@@ -8,6 +8,8 @@
 
 Few fantasy worlds match the depth of _The Lord of the Rings_. You can find the [wiki here](https://lotr.fandom.com/wiki/Legendarium).
 
+As an **Archmage**, I rank Tolkien's _legendarium_ above all others.
+
 ## Why it holds up
 
 1. A full mythology behind it (the `Valar` and `Maiar`)

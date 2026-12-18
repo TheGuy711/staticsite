@@ -6,7 +6,7 @@
 
 > Placeholder post: paste the full article from the Boot.dev lesson here.
 
-Tom Bombadil is charming, but his chapters pause the **main quest** for a detour that never pays off in the plot. _An unpopular opinion, I know._
+Speaking as a humble **Archmage**: Tom Bombadil is charming, but his chapters pause the **main quest** for a detour that never pays off in the plot. _An unpopular opinion, I know._
 
 ## The case against Tom
 
